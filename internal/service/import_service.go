@@ -9,7 +9,6 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/shopspring/decimal"
 
-	"go_warehouse_service/internal/helper"
 	"go_warehouse_service/internal/model"
 	"go_warehouse_service/internal/parser"
 	"go_warehouse_service/internal/repository"
@@ -32,23 +31,16 @@ import (
 // и сводка сложит их вместе.
 type ImportService struct {
 	db          *pgxpool.Pool
-	items       *repository.ItemRepository
-	holdings    *repository.HoldingRepository
 	users       *repository.UserRepository
 	departments *repository.DepartmentRepository
-	clock       helper.Clock
 }
 
 func NewImportService(
 	db *pgxpool.Pool,
-	items *repository.ItemRepository,
-	holdings *repository.HoldingRepository,
 	users *repository.UserRepository,
 	departments *repository.DepartmentRepository,
-	clk helper.Clock,
 ) *ImportService {
-	return &ImportService{db: db, items: items, holdings: holdings,
-		users: users, departments: departments, clock: clk}
+	return &ImportService{db: db, users: users, departments: departments}
 }
 
 // ImportReport — что именно сделал импорт. Владелец обязан это видеть:

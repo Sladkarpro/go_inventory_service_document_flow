@@ -81,7 +81,7 @@ func NewApp(cfg *config.Config, db *pgxpool.Pool) (*App, error) {
 	warehouseSvc := service.NewWarehouseService(warehouseRepo)
 	credSvc := service.NewCredentialService(credRepo, cipher, cfg.Clock)
 	reportSvc := service.NewReportService(reportRepo)
-	importSvc := service.NewImportService(db, itemRepo, holdingRepo, userRepo, deptRepo, cfg.Clock)
+	importSvc := service.NewImportService(db, userRepo, deptRepo)
 
 	h := Handlers{
 		Item:       handler.NewItemHandler(itemSvc),
